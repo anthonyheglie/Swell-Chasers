@@ -161,6 +161,24 @@ main.band{padding:0;max-width:none;margin:0;height:100vh;height:100dvh}
 .rtrack{position:relative;height:8px;border-radius:4px;background:#ffffff24;max-width:420px;margin:14px auto 0}
 .rtrack i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#8fb3c4,#3a9bff,#b04dff,#ff8a1f,#ffd23f)}
 .rtrack b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--coral)}
+.ridel{display:flex;flex-direction:column;gap:8px;max-height:min(52vh,460px);overflow:auto;margin:10px 0;padding:2px 4px 2px 2px;text-align:left}
+.ride{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 40%,#03222a),#03222acc);box-shadow:inset 4px 0 0 var(--a)}
+.ride .rk{font:400 20px 'Lilita One',sans-serif;color:var(--sun);min-width:0}.ride .rk:empty{display:none}
+.ride .rm{flex:1;display:flex;flex-direction:column;min-width:0}.ride .rm b{font:400 18px 'Lilita One',sans-serif}.ride .rm small{opacity:.8;font-size:12px;font-weight:700}
+.ride .rsc{font:400 24px 'Lilita One',sans-serif;color:var(--sun)}
+.rsort{justify-content:center;margin-top:6px}
+#ridesb svg,#replb svg,#rpwatch svg{margin-right:6px;vertical-align:-4px}
+button.sm{padding:8px 14px;font-size:14px;min-height:40px}
+.rpask{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px auto 4px;padding:10px 14px;border-radius:16px;background:#ffd23f22;box-shadow:inset 0 0 0 2px #ffd23f80;animation:rpin .5s ease-out}
+.rpask b{font:400 22px 'Lilita One',sans-serif;color:var(--sun)}
+@keyframes rpin{from{transform:scale(.85);opacity:0}}
+.rpbar{color:#fff;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#021a20e0;border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;z-index:6;box-shadow:0 10px 30px -10px #000}
+.rprow{display:flex;align-items:center;gap:10px}.rprow.btns{justify-content:center;flex-wrap:wrap;margin:0}
+.rptag{font:400 16px 'Lilita One',sans-serif;color:#021a20;background:var(--coral);padding:2px 8px;border-radius:6px}
+.rpsc{margin-left:auto;font:400 18px 'Lilita One',sans-serif;color:var(--sun)}.rptime{font-weight:800;font-variant-numeric:tabular-nums}
+.arr.sm{width:44px;height:44px;flex:none}
+#rpslide{flex:1;accent-color:var(--coral);height:28px;cursor:pointer}
+.rptip{color:#fff;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#021a20c0;padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px;z-index:6}
 </style></head><body>
 <main class="band">
 <div class="cab">
@@ -183,6 +201,7 @@ main.band{padding:0;max-width:none;margin:0;height:100vh;height:100dvh}
    <p class="tag">Shred some gnarrr dude.</p>
    <button class="go huge" id="play">PLAY</button>
    <div class="btns"><button class="go vsbtn" id="vsb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4l9 9M19 4l-9 9M6 15l3 3M18 15l-3 3M4 20l3-3M20 20l-3-3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>1v1<span id="vsn"></span></button><button class="ghost" id="lockb">Locker</button><button class="ghost" id="rewb">Season 1</button><button class="ghost" id="howb">How to play</button></div>
+   <div class="btns"><button class="ghost" id="ridesb"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>Past rides</button><button class="ghost" id="replb"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Saved replays</button></div>
    <div class="how hide" id="how">
     <div><b>1. Paddle</b>Line up in the glowing ring with <kbd>A</kbd>/<kbd>D</kbd>. When the wave gets close, hold <kbd>W</kbd> to paddle. Start too early and you'll run out of stamina.</div>
     <div><b>2. Catch it</b>Have your paddle speed past the catch line when the wave reaches you, and you pop up automatically.</div>
@@ -191,7 +210,6 @@ main.band{padding:0;max-width:none;margin:0;height:100vh;height:100dvh}
     <div><b>5. Watch out</b>Sometimes a shark or octopus pops up on the wave. Hold <kbd>Space</kbd> and jump over it, or it's a wipeout.</div>
     <div><b>6. Level up</b>Every wave earns XP, and better scores earn more. Each level up to 50 unlocks new hats, shirts, swimwear, glasses, boards and hair colors for the Locker. Each beach also rates your session from 1 to 5 stars.</div>
    </div>
-   <p class="hint" id="lbest"></p>
   </div></div>
   <div class="ov side hide" id="locker"><div class="lpan">
    <h2>Locker</h2><p class="lnext" id="lnext"></p>
@@ -209,6 +227,22 @@ main.band{padding:0;max-width:none;margin:0;height:100vh;height:100dvh}
    <p class="hint">Use the arrows (or ← → keys) to look at every level.</p>
    <div class="btns"><button class="go" id="rwback">Back to lobby</button></div>
   </div></div>
+  <div class="ov hide" id="rides"><div class="pan">
+   <h2>Past rides</h2><div class="tabs rsort" id="rsort"></div>
+   <div class="ridel" id="ridel"></div>
+   <div class="btns"><button class="go" id="ridesback">Back to lobby</button></div>
+  </div></div>
+  <div class="ov hide" id="repls"><div class="pan">
+   <h2>Saved replays</h2>
+   <div class="ridel" id="repll"></div>
+   <div class="btns"><button class="go" id="replback">Back to lobby</button></div>
+  </div></div>
+  <div class="rpbar hide" id="rpbar" role="region" aria-label="Replay controls">
+   <div class="rprow"><b class="rptag">REPLAY</b><span id="rpmap"></span><span class="rpsc" id="rpsc"></span><span class="rptime" id="rptime">0:00</span></div>
+   <div class="rprow"><button class="arr sm" id="rpplay" aria-label="Pause"></button><input type="range" id="rpslide" min="0" max="1000" value="0" aria-label="Replay position"></div>
+   <div class="rprow btns"><button class="ghost sm" id="rphide">Hide replay bar</button><button class="go sm" id="rpsave">Save replay?</button><button class="ghost sm" id="rpexit">Exit replay</button></div>
+  </div>
+  <div class="rptip hide" id="rptip">Click the screen or press H to show the replay bar</div>
   <div class="ov hide" id="online"><div class="pan" id="onl"></div></div>
   <div class="ov hide" id="faceoff"><div class="pan"><p class="fomap" id="fomap"></p><div class="fo"><div class="fc me"><b id="fon1"></b><span id="for1"></span></div><div class="fvs">VS</div><div class="fc op"><b id="fon2"></b><span id="for2"></span></div></div><p class="focd" id="focd">3</p><p class="hint">Highest total score over 3 waves wins.</p></div></div>
   <div class="ov hide" id="maps"><div class="pan">
@@ -225,6 +259,7 @@ main.band{padding:0;max-width:none;margin:0;height:100vh;height:100dvh}
   </div></div>
   <div class="ov hide" id="res"><div class="pan">
    <h2>Session over</h2><div id="vsr"></div><div class="sc" id="rs"></div>
+   <div class="rpask" id="rpask"><b>Watch replay?</b><button class="go" id="rpwatch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Watch replay</button></div>
    <div class="btns"><button class="go" id="again">Surf again</button><button class="ghost" id="pick">Change beach</button><button class="ghost" id="tolobby">Lobby</button></div>
   </div></div>
  </div>
@@ -425,6 +460,8 @@ function muscleTex(girl){const N=256,hm=new Float32Array(N*N),add=(u,v,ru,rv,h)=
  const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=hm[y*N+Math.min(N-1,x+1)]-hm[y*N+Math.max(0,x-1)],dy=hm[Math.max(0,y-1)*N+x]-hm[Math.min(N-1,y+1)*N+x];const nx=-dx*3,ny=-dy*3,l=Math.hypot(nx,ny,1),k=(y*N+x)*4;im.data[k]=(nx/l*.5+.5)*255;im.data[k+1]=(ny/l*.5+.5)*255;im.data[k+2]=(1/l*.5+.5)*255;im.data[k+3]=255}
  g.putImageData(im,0,0);return new THREE.CanvasTexture(c)}
+const looseT=g=>{const p=g.attributes.position,a=p.array;for(let i=0;i<p.count;i++){const y=a[i*3+1],k=1+.07*Math.min(1,Math.max(0,(.2-y)/.7));a[i*3]*=k;a[i*3+2]*=k*1.04;if(y<-.49)a[i*3+1]=y-.1}p.needsUpdate=true;g.computeVertexNormals();return g};
+TORSO.boyL=looseT(TORSO.boy.clone());TORSO.girlL=looseT(TORSO.girl.clone());
 const MUSC={boy:muscleTex(false),girl:muscleTex(true)};const TSKIN=SKIN.clone();TSKIN.normalMap=MUSC.boy;TSKIN.normalScale=new THREE.Vector2(.9,.9);
 const torso=msh(TORSO.boy,TOP,null,null,null,body);
 const hips=msh(SPH,BOT,null,null,[.15,.1,.105],body);
@@ -759,8 +796,8 @@ let lastHairKey='';
 function applyLook(){const L=LOOK,girl=L.sex==='girl';
  const ti=ITEMS.top.find(i=>i.id===L.top)||ITEMS.top[1],bi=ITEMS.bottom.find(i=>i.id===L.bottom)||ITEMS.bottom[0];
  const top=ti.st,bot=typeof bi.st==='object'?bi.st[L.sex]:bi.st,full=top==='wetsuit',spring=top==='spring',one=top==='onepiece';
- SKIN.color.set(L.skin);TSKIN.color.set(L.skin);SKIN.emissive.set(L.skin).multiplyScalar(.2);TSKIN.emissive.copy(SKIN.emissive);headS.material.emissive.copy(SKIN.emissive).multiplyScalar(.9);TSKIN.normalMap=MUSC[girl?'girl':'boy'];TSKIN.needsUpdate=true;drawEyes();HATM.color.set(L.hatC);setPat(TOP,ti.pat,L.topC,256,256,[2,1.4]);setPat(BOT,bi.pat,L.botC,256,256,[2,1.4]);drawFace();
- torso.geometry=TORSO[girl?'girl':'boy'];torso.material=(top==='none'||top==='bikini')?TSKIN:TOP;band.visible=top==='bikini';band.material=TOP;band.scale.set(girl?1:1.06,1,girl?1:1.06);
+ SKIN.color.set(L.skin);TSKIN.color.set(L.skin);SKIN.emissive.set(L.skin).multiplyScalar(.2);TSKIN.emissive.copy(SKIN.emissive);headS.material.emissive.copy(SKIN.emissive).multiplyScalar(.9);TSKIN.normalMap=MUSC[girl?'girl':'boy'];TSKIN.needsUpdate=true;G.softCloth=1;drawEyes();HATM.color.set(L.hatC);setPat(TOP,ti.pat,L.topC,256,256,[2,1.4]);setPat(BOT,bi.pat,L.botC,256,256,[2,1.4]);for(const m of[TOP,BOT])if(m.emissive.getHex()===0&&m.metalness<.3){m.emissive.copy(m.color).multiplyScalar(.14);m.emissiveMap=m.map;m.roughness=.85;m.needsUpdate=true}drawFace();
+ torso.geometry=TORSO[(girl?'girl':'boy')+(top==='tee'||top==='hoodie'?'L':'')];torso.material=(top==='none'||top==='bikini')?TSKIN:TOP;band.visible=top==='bikini';band.material=TOP;band.scale.set(girl?1:1.06,1,girl?1:1.06);
  hood.visible=top==='hoodie';
  const longSl=top==='rash'||full||top==='hoodie',shortSl=top==='tee'||spring;
  for(const a of armsR){a.u.material=a.j.material=a.l.material=longSl?TOP:SKIN;a.sh.visible=shortSl;a.sh.material=TOP;a.shF=.78}
@@ -804,7 +841,7 @@ let R=null,P=null,SW=1,BF=1,CO=0;
 const POP=[],SP={x:0,y:0},SPOS=new THREE.Vector3();
 const rmult=()=>Math.min(4,1+Math.floor(R.t/5)*.25);
 const total=()=>G.scores.reduce((a,b)=>a+b,0);
-const show=id=>{if(id==='lobby')renderLvBadge();for(const o of ['lobby','maps','msg','res','locker','rewards','online','faceoff'])$(o).classList.toggle('hide',o!==id)};
+const show=id=>{if(id==='lobby')renderLvBadge();for(const o of ['lobby','maps','msg','res','locker','rewards','online','faceoff','rides','repls'])$(o).classList.toggle('hide',o!==id)};
 let PMREM=null;
 function makeEnv(top,hor,dark){if(!PMREM)PMREM=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();
  es.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{t:{value:new THREE.Color(top)},h:{value:new THREE.Color(hor)},k:{value:dark?.6:2.}},
@@ -829,7 +866,7 @@ function newPaddle(){CO=0;P={z:0,approach:38,spd:0,stam:1,x:(Math.random()<.5?-1
 function renderMaps(){
  $('mapl').innerHTML=MAPS.map((m,i)=>`<button class="map" data-i="${i}" style="--a:${m.sky[0]};--b:${m.face[1]};--c:${m.face[0]}"><span class="mn">${i+1}. ${m.name}</span><span class="ms">${m.size} · ×${m.mult} points</span><span class="bars">${[1,2,3,4].map(l=>`<i class="${l<=m.lvl?'f':''}"></i>`).join('')}</span><span class="md">${m.desc}</span><span class="mst" aria-label="${bestS[m.id]||0} of 5 stars">${'★'.repeat(bestS[m.id]||0)}${'☆'.repeat(5-(bestS[m.id]||0))}</span><span class="mb">Best: ${(best[m.id]||0).toLocaleString()}</span></button>`).join('');
  for(const b of document.querySelectorAll('.map')){b.onclick=()=>{startHeat(MAPS[+b.dataset.i]);scr.focus()};b.onmouseenter=b.onfocus=()=>setMap(MAPS[+b.dataset.i])}
- const tb=MAPS.filter(m=>best[m.id]).map(m=>`${m.name}: ${best[m.id].toLocaleString()}`);$('lbest').textContent=tb.length?'Best scores · '+tb.join(' · '):'';}
+}
 function toLobby(){G.state='lobby';demoReset();renderMaps();show('lobby')}
 function toMaps(){G.state='maps';demoReset();renderMaps();show('maps')}
 function demoReset(){newRide();R.gap=3.2;R.flow=.6;SW=1;BF=1;CO=0}
@@ -889,6 +926,10 @@ function makeIcon(L){const key=L+LOOK.sex;if(ICON.cache[key])return ICON.cache[k
  ICON.scene.remove(surf);scene.add(surf);surf.visible=sv;body.visible=true;Object.assign(LOOK,saved);applyLook();
  const cv2=document.createElement('canvas');cv2.width=cv2.height=256;const g=cv2.getContext('2d'),im=g.createImageData(256,256);for(let y=0;y<256;y++)im.data.set(px.subarray((255-y)*1024,(256-y)*1024),y*1024);g.putImageData(im,0,0);
  return ICON.cache[key]=cv2.toDataURL()}
+$('ridesb').onclick=()=>{openRides();scr.focus()};$('ridesback').onclick=()=>{toLobby();scr.focus()};$('replb').onclick=()=>{openRepls();scr.focus()};$('replback').onclick=()=>{toLobby();scr.focus()};
+$('rpwatch').onclick=()=>rpStart(LASTREP,'res');$('rpplay').onclick=()=>{rpToggle();scr.focus()};$('rphide').onclick=()=>{rpHide(true);scr.focus()};$('rpsave').onclick=()=>saveReplay();$('rpexit').onclick=()=>rpExit();
+$('rpslide').oninput=e=>{RP.drag=true;rpSeek(e.target.value/1000*RP.dur)};$('rpslide').onchange=()=>{RP.drag=false;scr.focus()};$('rpslide').onpointerup=()=>{RP.drag=false};
+scr.addEventListener('pointerdown',()=>{if(RP.on&&RP.clean)rpHide(false)});
 $('rewb').onclick=()=>{G.state='rewards';renderRewards();show('rewards');scr.focus()};$('rwback').onclick=()=>{toLobby();scr.focus()};
 $('vsb').onclick=()=>{openOnline();scr.focus()};
 $('lockb').onclick=()=>{openLocker();scr.focus()};$('ldone').onclick=()=>{closeLocker();scr.focus()};$('lrand').onclick=randomLook;
@@ -899,7 +940,7 @@ $('mgo').onclick=()=>{go();scr.focus()};
 $('again').onclick=()=>{if(G.lastVs){netLeaveMatch();openOnline()}else startHeat(G.map);scr.focus()};
 $('pick').onclick=()=>{netLeaveMatch();toMaps();scr.focus()};
 $('tolobby').onclick=()=>{netLeaveMatch();toLobby();scr.focus()};
-function startHeat(m){setMap(m);G.jetDone=false;JET.on=false;G.wave=1;G.scores=[];G.xpS=0;G.ups=[];SPR.list.length=0;FOAM.list.length=0;POP.length=0;readyWave(`${m.name}, ${m.size.toLowerCase()}. Get in the glowing ring with A and D. When the wave is close, hold W to paddle and catch it.`)}
+function startHeat(m){recStart();setMap(m);G.jetDone=false;JET.on=false;G.wave=1;G.scores=[];G.xpS=0;G.ups=[];SPR.list.length=0;FOAM.list.length=0;POP.length=0;readyWave(`${m.name}, ${m.size.toLowerCase()}. Get in the glowing ring with A and D. When the wave is close, hold W to paddle and catch it.`)}
 function readyWave(text){newRide();newPaddle();G.state='ready';$('mt').textContent=`Wave ${G.wave} of 3`;$('mb').textContent=text;$('mgo').textContent='Paddle out';show('msg')}
 function go(){
  if(G.state==='ready'){if(G.wave===1&&!G.jetDone){G.jetDone=true;JET.on=true;JET.t=0;JET.splashed=false;G.state='jetski'}else G.state='paddle';show(null)}
@@ -915,7 +956,8 @@ function endRide(reason,wiped){
  $('mb').textContent=`${reason}. Wave ${G.wave}: ${pts.toLocaleString()} points${wiped?' (lost 25% for the wipeout)':''}, ${R.t.toFixed(1)}s riding. +${xp} XP.${lvText(ups)}`;
  $('mgo').textContent=G.wave>=3?'See results':'Next wave';show('msg')}
 function results(){
- const m=G.map,tot=total(),nb=tot>(best[m.id]||0),n=starsFor(tot,m);if(nb)best[m.id]=tot;if(n>(bestS[m.id]||0))bestS[m.id]=n;saveBest();
+ const m=G.map,tot=total();RIDES.push({m:m.id,s:tot,w:G.scores.slice(),d:Date.now(),vs:NET.match?1:0});saveRides();recFinish(tot);$('rpask').classList.toggle('hide',!LASTREP);
+ const nb=tot>(best[m.id]||0),n=starsFor(tot,m);if(nb)best[m.id]=tot;if(n>(bestS[m.id]||0))bestS[m.id]=n;saveBest();
  const bon=40+n*60,ups=(G.ups||[]).concat(addXP(bon)),li=lvInfo(),si=sInfo(),xpT=(G.xpS||0)+bon;
  const xpHtml=`<div class="xpbox"><div class="lbl"><span>Player level ${li.L}</span><span>+${xpT.toLocaleString()} XP</span></div><div class="bar xpb"><i style="width:${li.into/li.need*100}%"></i></div><p class="hint">${G.plUp?'PLAYER LEVEL UP! ':''}${(li.need-li.into).toLocaleString()} XP to player level ${li.L+1}</p><div class="lbl"><span>Season 1 · Level ${si.L}</span><span>${si.L<50?si.into.toLocaleString()+' / '+si.need.toLocaleString():'Max'}</span></div><div class="bar xpb sxb"><i style="width:${si.L>=50?100:si.into/si.need*100}%"></i></div>${ups.length?`<p class="lvup">SEASON LEVEL UP! ${ups.map(L=>`Lv ${L}: ${rewardName(L)}`).join(' · ')}</p><p class="hint">New gear is waiting in the Locker.</p>`:''}</div>`;G.plUp=0;
  const next=n<5?`Next star at ${Math.round(STARS[n]*m.mult).toLocaleString()} points.`:'Five stars. You ruled the lineup.';
@@ -932,7 +974,7 @@ function landEval(){let sg=R.pitch+.12,e=Math.abs(sg),up=Math.abs(R.pitch)>1.65;
  if(R.cork>0){const o=Math.abs(R.cork*2-Math.round(R.cork*2))*Math.PI;e+=o;sg+=dir*o;if(o>1.3)up=true}
  return{e,s:sg,up}}
 const CRASHT={shark:'CHOMP! A shark got you!',octo:'Dragged under by an octopus!',wave:'The wave crashed on you!'};
-function pop(t,c,s){POP.push({t,c:c||'#fff',x:SP.x,y:SP.y-H*.13,l:1.7,s:s||1})}
+function pop(t,c,s){recEvent(t,c,s);POP.push({t,c:c||'#fff',x:SP.x,y:SP.y-H*.13,l:1.7,s:s||1})}
 function burst(n,pw){for(let i=0;i<n;i++)SPR.list.push({x:SPOS.x+(Math.random()-.5)*.6,y:SPOS.y+.1,z:SPOS.z+(Math.random()-.3)*.6,vx:(Math.random()-.75)*pw,vy:1.5+Math.random()*pw,vz:Math.random()*pw*.7,l:.6+Math.random()*.5})}
 function val(n,b){const rep=R.last.filter(x=>x===n).length;R.last.push(n);if(R.last.length>4)R.last.shift();
  R.combo=R.comboT>0?R.combo+1:1;R.comboT=3;return Math.round(b*G.map.mult*rmult()*(1+.25*(R.combo-1))/(1+rep*.6))}
@@ -998,6 +1040,7 @@ function jetUpdate(){const J=JET,g=J.g;g.visible=J.on;if(!J.on)return;const t=J.
  g.position.set(x,.04+.06*Math.sin(G.t*3),z);g.rotation.set(-.08*sp,ry,.04*Math.sin(G.t*2));
  if(sp>.12&&Math.random()<.9){const bz=z+1.3*Math.cos(ry),bx=x-1.3*Math.sin(ry)*-1;SPR.list.push({x:bx+(Math.random()-.5)*.7,y:.1,z:bz,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*2.5,vz:(Math.random()-.5)*2,l:.7})}}
 function update(dt){
+ if(RP.on){rpTick(dt);hit.clear();return}
  if(JET.on&&G.state!=='jetski'&&G.state!=='paused'){JET.t+=dt;if(JET.t>9)JET.on=false}
  if(G.perfT>0)G.perfT-=dt;if(G.shake>0)G.shake-=dt;
  G.t+=dt;const M=G.map,st=G.state;
@@ -1010,7 +1053,7 @@ function update(dt){
  if(st==='locker'){if(hit.has('Escape')||hit.has('Enter'))closeLocker();if(drag==null)G.lockRot+=(Math.sin(G.t*.5)*.55-G.lockRot)*Math.min(1,dt*.9);tickFx(dt,0);hit.clear();return}
  if(st==='faceoff'){G.foT-=dt;$('focd').textContent=G.foT>1?String(Math.max(1,Math.ceil(G.foT-1))):'SURF!';if(G.foT<=0)startHeat(NET.match.map);G.worldX+=6*dt;tickFx(dt,6);hit.clear();return}
  if(st==='online'&&hit.has('Escape')){netCancel();toLobby();hit.clear();return}
- if(st==='lobby'||st==='maps'||st==='online'){
+ if(st==='lobby'||st==='maps'||st==='online'||st==='rides'||st==='repls'){if((st==='rides'||st==='repls')&&hit.has('Escape')){toLobby();hit.clear();return}
   if(st==='lobby'&&(hit.has('Enter')||hit.has('Space')))toMaps();
   if(st==='maps')for(let i=0;i<5;i++)if(hit.has('Digit'+(i+1))){startHeat(MAPS[i]);break}
   G.worldX+=M.base*dt;const pp=R.p;R.p=.45+.3*Math.sin(G.t*.9);R.vp=(R.p-pp)/Math.max(dt,1e-4);R.t+=dt;R.dist=0;
@@ -1159,18 +1202,18 @@ function draw(dt){
  wave.position.z=(pst==='paddle'||pst==='ready'||pst==='jetski'||(pst==='between'&&R.missed))?-P.approach:0;
  if(pst==='ready'||pst==='jetski'||(pst==='between'&&R.missed)){SW=.42;BF=0}
  jetUpdate();buildSwells();
- if(['lobby','maps','online','faceoff'].includes(pst)){SW=1;BF=1;CO=0}
+ if(['lobby','maps','online','faceoff','rides','repls'].includes(pst)){SW=1;BF=1;CO=0}
  if(pst==='locker'){wave.position.z=-90;SW=.45;BF=0;CO=0}
  if(pst==='ride'||pst==='popup'){CO=0}
  foamU.uT.value=G.t;buildWave();poseSurfer();ghostUpdate(pst);if(!GHOST.visible)G.ghostOn=false;trailUpdate(pst);cloudsUpdate();birdsUpdate();
  const w=colAt(0),Hm=M.h3*SW,S=SPOS;
  const paddling=['paddle','ready','jetski'].includes(pst)||(pst==='between'&&R.missed);
  if(pst==='locker'){const n=W<700;tgtP.set(n?0:-.8,n?1.6:1.25,n?4.8:3.6);tgtL.set(n?0:-1,n?.4:.8,0)}
- else if(['lobby','maps','online','faceoff'].includes(pst)){const a=G.t*.15;tgtP.set(S.x+Math.cos(a)*-12+2,Hm*.7+3.5,S.z+11+Math.sin(a)*5);tgtL.set(S.x+2,S.y*.6+.6,S.z-1)}
+ else if(['lobby','maps','online','faceoff','rides','repls'].includes(pst)){const a=G.t*.15;tgtP.set(S.x+Math.cos(a)*-12+2,Hm*.7+3.5,S.z+11+Math.sin(a)*5);tgtL.set(S.x+2,S.y*.6+.6,S.z-1)}
  else if(pst==='jetski'&&JET.t<4){const p=JET.g.position;tgtP.set(p.x+3.4,2.8,p.z+7.6);tgtL.set(p.x-.6,1,p.z-4.5)}
  else if(paddling){tgtP.set(1.6,2.4,7.2);tgtL.set(0,2.2,-6)}
  else{const lift=R.air?R.h*3:0;tgtP.set(S.x-7.2,S.y*.5+1.8+Hm*.12+lift,S.z+6+Hm*.3);tgtL.set(S.x+7,S.y*.7+.3,S.z-.6)}
- const k=Math.min(1,dt*(paddling?3:pst==='popup'?2.5:4));camPos.lerp(tgtP,k);camLook.lerp(tgtL,k);
+ const k=RP.on&&RP.snapCam>0?(RP.snapCam--,1):Math.min(1,dt*(paddling?3:pst==='popup'?2.5:4));camPos.lerp(tgtP,k);camLook.lerp(tgtL,k);
  camera.position.copy(camPos);camera.lookAt(camLook);
  const fov=pst==='locker'?45:paddling?58:62+(R?R.flow:0)*12;if(Math.abs(camera.fov-fov)>.05){camera.fov=lerp(camera.fov,fov,Math.min(1,dt*2));camera.updateProjectionMatrix()}
  sky.position.copy(camPos);stars.position.copy(camPos);
@@ -1180,7 +1223,7 @@ function draw(dt){
   for(let i=0;i<a.length;i+=3){const x=oBase[i]+ox,z=oBase[i+2]+oz,wz=Math.abs(z-wave.position.z),damp=cl((wz-6)/30)*cl((beach.position.z-2-z)/25);a[i+1]=-.12+damp*amp*(Math.sin(x*.07+T*.9)+.7*Math.sin(z*.11-T*1.2)+.4*Math.sin((x+z)*.19+T*1.7))}
   oGeo.attributes.position.needsUpdate=true;oGeo.computeVertexNormals();oceanTex.offset.set(ox/15,oz/15)}
  // beach
- const shoreLeft=['lobby','maps','locker','online','faceoff'].includes(pst)?70:paddling?M.shore-(P?P.z:0):Math.max(0,M.shore-R.dist);
+ const shoreLeft=['lobby','maps','locker','online','faceoff','rides','repls'].includes(pst)?70:paddling?M.shore-(P?P.z:0):Math.max(0,M.shore-R.dist);
  beach.position.z=shoreLeft+8;
  for(const o of props)if(o.visible){const u=o.userData;o.position.x=((u.bx-G.worldX)%PR+PR)%PR-140;o.position.z=u.z}
  for(const m of hills){const u=m.userData;m.position.x=((u.bx-G.worldX*.5)%960+960)%960-380;m.position.z=u.z}
@@ -1207,7 +1250,7 @@ function draw(dt){
  renderer.render(scene,camera);
  // overlay
  v3.copy(SPOS).project(camera);SP.x=(v3.x+1)/2*W;SP.y=(1-v3.y)/2*H;
- fctx.setTransform(DPR,0,0,DPR,0,0);fctx.clearRect(0,0,W,H);
+ fctx.setTransform(DPR,0,0,DPR,0,0);fctx.clearRect(0,0,W,H);if(RP.on&&RP.clean)return;
  if((pst==='ride')&&R.flow>.45){fctx.strokeStyle=`rgba(255,255,255,${(R.flow-.45)*.5})`;fctx.lineWidth=2;fctx.beginPath();
   for(let i=0;i<14;i++){const a=(i*137.5+G.t*900)%360*Math.PI/180,r0=Math.max(W,H)*(.42+((i*53+G.t*400)%100)/600);const cx=W/2,cy=H*.55;fctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*.6);fctx.lineTo(cx+Math.cos(a)*(r0+60),cy+Math.sin(a)*(r0+60)*.6)}fctx.stroke()}
  fctx.textAlign='center';fctx.lineWidth=4;fctx.strokeStyle='#021a20cc';
@@ -1228,10 +1271,11 @@ function draw(dt){
  if(pst==='ride'&&!R.air&&rampAt(G.worldX)>.3&&R.p>.4){fctx.font=`400 ${Math.max(20,H*.05)|0}px 'Lilita One',sans-serif`;fctx.textAlign='center';fctx.fillStyle='#ffd23f';const t=R.charge>0?'RAMP! Let go of Space!':'RAMP! Hold and release Space!';fctx.strokeText(t,W/2,H*.3);fctx.fillText(t,W/2,H*.3)}
  if(G.perfT>0){const a=Math.min(1,G.perfT*2),sc=1+Math.max(0,G.perfT-1.3)*1.5;fctx.save();fctx.globalAlpha=a;fctx.translate(W/2,H*.34);fctx.scale(sc,sc);fctx.font=`400 ${Math.max(28,H*.075)|0}px 'Lilita One',sans-serif`;const tw=fctx.measureText('PERFECT DUDEEE!').width;
   fctx.fillStyle='#19c94a';fctx.beginPath();fctx.roundRect?fctx.roundRect(-tw/2-22,-H*.06,tw+44,H*.09,H*.045):fctx.rect(-tw/2-22,-H*.06,tw+44,H*.09);fctx.fill();fctx.fillStyle='#fff';fctx.textAlign='center';fctx.fillText('PERFECT DUDEEE!',0,H*.012);fctx.restore();fctx.lineWidth=4;fctx.strokeStyle='#021a20cc'}
- if(pst==='jetski'){fctx.font=`400 ${Math.max(18,H*.042)|0}px 'Lilita One',sans-serif`;fctx.textAlign='center';fctx.fillStyle='#fff';const t=JET.t<3.6?'Catching a ride out to the lineup...':JET.t<4.4?'Jump in!':'Get on your board!';fctx.strokeText(t,W/2,H*.86);fctx.fillText(t,W/2,H*.86);fctx.font="800 13px Nunito,sans-serif";fctx.fillText('Press Space to skip',W/2,H*.86+22)}
+ if(pst==='jetski'&&!RP.on){fctx.font=`400 ${Math.max(18,H*.042)|0}px 'Lilita One',sans-serif`;fctx.textAlign='center';fctx.fillStyle='#fff';const t=JET.t<3.6?'Catching a ride out to the lineup...':JET.t<4.4?'Jump in!':'Get on your board!';fctx.strokeText(t,W/2,H*.86);fctx.fillText(t,W/2,H*.86);fctx.font="800 13px Nunito,sans-serif";fctx.fillText('Press Space to skip',W/2,H*.86+22)}
  if(pst==='ride'&&R.inB){fctx.font=`400 ${Math.max(20,H*.06)|0}px 'Lilita One',sans-serif`;fctx.fillStyle='#9be7ff';fctx.strokeText('BARREL ×3',W/2,H*.24);fctx.fillText('BARREL ×3',W/2,H*.24)}
  if(pst==='ride'&&R.gap<.8&&!R.air){fctx.font=`400 ${Math.max(18,H*.045)|0}px 'Lilita One',sans-serif`;fctx.fillStyle='#ff8a8a';fctx.strokeText('Whitewater right behind you! Climb with A',W/2,H*.3);fctx.fillText('Whitewater right behind you! Climb with A',W/2,H*.3)}}
 function hud(){
+ if(RP.on){for(const id of ['hud','rbar','phud'])$(id).classList.add('hide');return}
  const st=G.state,pst=st==='paused'?G.prev:st;
  const riding=['ride','popup','wipe','shore'].includes(pst),pad=pst==='paddle';
  $('hud').classList.toggle('hide',!(riding||pad||st==='ready'||st==='between'));$('rbar').classList.toggle('hide',!riding);$('phud').classList.toggle('hide',!pad);
@@ -1397,7 +1441,91 @@ function ghostUpdate(pst){GHOST.visible=false;const M=NET.match;if(!M||!M.oppSta
 function nameTag(pos,txt,col){v3.copy(pos);v3.y+=2.1;v3.project(camera);if(v3.z>1||Math.abs(v3.x)>1.1)return;const x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;
  fctx.font="800 14px Nunito,sans-serif";const tw=fctx.measureText(txt).width;fctx.fillStyle='#021a20d9';fctx.beginPath();fctx.roundRect?fctx.roundRect(x-tw/2-9,y-17,tw+18,24,12):fctx.rect(x-tw/2-9,y-17,tw+18,24);fctx.fill();fctx.textAlign='center';fctx.fillStyle=col;fctx.fillText(txt,x,y)}
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(renderer&&W>0&&H>0){update(dt);vsTick(dt);draw(dt);hud();if(G.state==='results'&&NET.match){const hh=matchResultHtml();if(hh!==G.vsHtml){G.vsHtml=hh;$('vsr').innerHTML=hh}}}requestAnimationFrame(loop)}
+// ---------- past rides + replays ----------
+let RIDES=[];try{RIDES=JSON.parse(localStorage.getItem('swellRides')||'[]')}catch(e){RIDES=[]}
+function saveRides(){try{localStorage.setItem('swellRides',JSON.stringify(RIDES.slice(-300)))}catch(e){}}
+let ridesSort='recent';
+const fmtDate=d=>{const x=new Date(d);return x.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+x.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const mapById=id=>MAPS.find(m=>m.id===id)||MAPS[0];
+function openRides(){G.state='rides';demoReset();renderRides();show('rides')}
+function renderRides(){
+ $('rsort').innerHTML=[['recent','Recent'],['best','Best rides']].map(([k,l])=>`<button data-s="${k}" class="${k===ridesSort?'on':''}">${l}</button>`).join('');
+ for(const b of $('rsort').children)b.onclick=()=>{ridesSort=b.dataset.s;renderRides()};
+ const list=RIDES.map((r,i)=>Object.assign({i},r));
+ if(ridesSort==='best')list.sort((a,b)=>b.s-a.s);else list.reverse();
+ $('ridel').innerHTML=list.length?list.map((r,n)=>{const m=mapById(r.m);return`<div class="ride" style="--a:${m.face[0]}"><span class="rk">${ridesSort==='best'?'#'+(n+1):''}</span><span class="rm"><b>${m.name}</b><small>${fmtDate(r.d)}${r.w&&r.w.length?' · waves '+r.w.map(v=>v.toLocaleString()).join(' / '):''}${r.vs?' · 1v1':''}</small></span><span class="rsc">${r.s.toLocaleString()}</span></div>`}).join(''):'<p class="hint">No rides yet. Go catch some waves!</p>'}
+// recorder
+const REC={on:false,fr:[],ev:[],t:0,acc:0,rm:''};
+const RK=['p','vp','v','gap','t','pts','flow','dist','h','pitch','float','snap','cut','wipeT','cork','popT','charge','barT','combo','comboT','boost'];
+const RECST=['paddle','jetski','popup','ride','wipe','shore'];
+const r3=v=>Math.round((+v||0)*1000)/1000;
+function recStart(){REC.on=true;REC.fr=[];REC.ev=[];REC.t=0;REC.acc=1;REC.rm=''}
+function recTick(dt){if(!REC.on||RP.on||!RECST.includes(G.state))return;REC.t+=dt;REC.acc+=dt;if(REC.acc<1/20)return;REC.acc=0;
+ const riding=['ride','popup','wipe','shore'].includes(G.state);
+ const f={rt:r3(REC.t),s:G.state,T:r3(G.t),wx:r3(G.worldX),wv:G.wave,sc:Math.round(total()+(riding&&G.scores.length<G.wave?R.pts:0)),
+  r:RK.map(k=>r3(R[k])),b:(R.air?1:0)|(R.inB?2:0)|(R.corkGrab?4:0),pa:[r3(P.approach),r3(P.x),r3(P.ph),r3(P.spd),r3(P.z)],
+  e:[r3(SW),r3(BF),r3(CO),JET.on?1:0,r3(JET.t),r3(G.perfT||0),r3(G.flash||0)]};
+ if(R.trick)f.tr=[R.trick.n,r3(R.trick.t),r3(R.trick.d)];
+ if(R.ob)f.ob=[R.ob.k,r3(R.ob.wx),r3(R.ob.p),r3(R.ob.t),R.ob.done?1:0];
+ if(R.wpos){f.wk=R.wipeKind;f.wp=[r3(R.wpos.x),r3(R.wpos.y),r3(R.wpos.z)]}
+ const rm=(R.ramps||[]).map(r3).join(',');if(rm!==REC.rm){REC.rm=rm;f.rm=(R.ramps||[]).map(r3)}
+ REC.fr.push(f)}
+function recEvent(t,c,s){if(REC.on&&!RP.on)REC.ev.push([r3(REC.t),t,c||'#fff',s||1])}
+let LASTREP=null;
+function recFinish(score){REC.on=false;LASTREP=REC.fr.length>10?{map:G.map.id,date:Date.now(),score,fr:REC.fr,ev:REC.ev,saved:false}:null;REC.fr=[];REC.ev=[]}
+// player
+const RP={on:false,play:false,time:0,dur:0,clean:false,from:'res',rep:null,lastT:0,snapCam:0,drag:false,savedT:0};
+function rpStart(rep,from){if(!rep||!rep.fr.length)return;RP.rep=rep;RP.from=from;RP.on=true;RP.play=true;RP.time=0;RP.dur=rep.fr[rep.fr.length-1].rt;RP.lastT=0;RP.snapCam=3;RP.savedT=G.t;RP.clean=false;
+ let rm=[];for(const f of rep.fr){if(f.rm)rm=f.rm;f.rmF=rm}
+ setMap(mapById(rep.map));newRide();newPaddle();POP.length=0;SPR.list.length=0;FOAM.list.length=0;show(null);
+ $('rpsave').textContent=rep.saved?'Saved ✓':'Save replay?';$('rpsave').disabled=!!rep.saved;$('rpsave').classList.toggle('hide',from==='repls');
+ $('rpmap').textContent=mapById(rep.map).name;rpBar();rpPlayBtn();scr.focus()}
+function rpBar(){$('rpbar').classList.toggle('hide',!RP.on||RP.clean);$('rptip').classList.toggle('hide',!(RP.on&&RP.clean&&RP.tipT>0))}
+function rpPlayBtn(){$('rpplay').innerHTML=RP.play?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';$('rpplay').setAttribute('aria-label',RP.play?'Pause':'Play')}
+function rpToggle(){if(!RP.play&&RP.time>=RP.dur){RP.time=0;RP.lastT=0;POP.length=0;RP.snapCam=3}RP.play=!RP.play;rpPlayBtn()}
+function rpHide(h){RP.clean=h;RP.tipT=h?2.5:0;rpBar()}
+function rpSeek(t){RP.time=Math.max(0,Math.min(RP.dur,t));RP.lastT=RP.time;POP.length=0;SPR.list.length=0;FOAM.list.length=0;RP.snapCam=3}
+function rpExit(){RP.on=false;RP.clean=false;rpBar();G.t=RP.savedT;newRide();newPaddle();POP.length=0;
+ if(RP.from==='repls'){G.state='repls';demoReset();renderRepls();show('repls')}else{G.state='results';show('res')}scr.focus()}
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function rpFind(t){const fr=RP.rep.fr;let lo=0,hi=fr.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(fr[m].rt<=t)lo=m;else hi=m-1}return lo}
+function rpApply(t){const fr=RP.rep.fr,i=rpFind(t),a=fr[i],b=fr[Math.min(fr.length-1,i+1)];
+ let k=b===a||b.s!==a.s||b.wv!==a.wv?0:cl((t-a.rt)/((b.rt-a.rt)||1));if(Math.abs(b.wx-a.wx)>40)k=0;
+ const L=(x,y)=>x+(y-x)*k;
+ G.state=a.s;G.wave=a.wv;G.t=L(a.T,b.T);G.worldX=L(a.wx,b.wx);
+ RK.forEach((key,j)=>R[key]=L(a.r[j],b.r[j]));R.air=!!(a.b&1);R.inB=!!(a.b&2);R.corkGrab=!!(a.b&4);
+ P.approach=L(a.pa[0],b.pa[0]);P.x=L(a.pa[1],b.pa[1]);P.ph=L(a.pa[2],b.pa[2]);P.spd=L(a.pa[3],b.pa[3]);P.z=L(a.pa[4],b.pa[4]);
+ SW=L(a.e[0],b.e[0]);BF=L(a.e[1],b.e[1]);CO=L(a.e[2],b.e[2]);JET.on=!!a.e[3];JET.t=L(a.e[4],b.e[4]);JET.splashed=true;G.perfT=a.e[5];G.flash=a.e[6];G.shake=0;
+ R.trick=a.tr?{n:a.tr[0],t:b.tr&&b.tr[0]===a.tr[0]?L(a.tr[1],b.tr[1]):a.tr[1],d:a.tr[2]}:null;
+ R.ob=a.ob?{k:a.ob[0],wx:a.ob[1],p:b.ob&&b.ob[0]===a.ob[0]?L(a.ob[2],b.ob[2]):a.ob[2],t:b.ob&&b.ob[0]===a.ob[0]?L(a.ob[3],b.ob[3]):a.ob[3],done:!!a.ob[4]}:null;
+ if(a.wp){R.wipeKind=a.wk;R.wpos=vv(a.wp[0],a.wp[1],a.wp[2])}else R.wpos=null;
+ R.ramps=a.rmF||[];RP.sc=a.sc;
+ if(!RP.clean)for(const e of RP.rep.ev)if(e[0]>RP.lastT&&e[0]<=t)POP.push({t:e[1],c:e[2],x:SP.x,y:SP.y-H*.13,l:1.7,s:e[3]});
+ RP.lastT=t}
+function rpTick(dt){
+ if(hit.has('Escape'))return rpExit();
+ if(hit.has('Space')||hit.has('KeyK'))rpToggle();if(hit.has('KeyH'))rpHide(!RP.clean);
+ if(hit.has('ArrowLeft'))rpSeek(RP.time-5);if(hit.has('ArrowRight'))rpSeek(RP.time+5);
+ if(RP.play&&!RP.drag){RP.time+=dt;if(RP.time>=RP.dur){RP.time=RP.dur;RP.play=false;rpPlayBtn()}}
+ rpApply(RP.time);tickFx(RP.play?dt:0,['ride','popup'].includes(G.state)?R.v:0);
+ if(RP.tipT>0){RP.tipT-=dt;if(RP.tipT<=0)rpBar()}
+ if(!RP.drag)$('rpslide').value=RP.dur?Math.round(RP.time/RP.dur*1000):0;
+ $('rptime').textContent=fmtT(RP.time)+' / '+fmtT(RP.dur);$('rpsc').textContent=(RP.sc||0).toLocaleString()+' pts'}
+// saved replays (IndexedDB)
+let RMETA=[];try{RMETA=JSON.parse(localStorage.getItem('swellReplays')||'[]')}catch(e){RMETA=[]}
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('swellchasers',1);q.onupgradeneeded=()=>q.result.createObjectStore('replays');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbOp(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('replays',mode),st=tx.objectStore('replays'),r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)})}
+async function saveReplay(){const rep=RP.rep;if(!rep||rep.saved)return;$('rpsave').textContent='Saving...';
+ try{const id='r'+Date.now();await idbOp('readwrite',st=>st.put({fr:rep.fr,ev:rep.ev},id));RMETA.push({id,map:rep.map,date:rep.date,score:rep.score,dur:RP.dur});localStorage.setItem('swellReplays',JSON.stringify(RMETA));rep.saved=true;$('rpsave').textContent='Saved ✓';$('rpsave').disabled=true}
+ catch(e){$('rpsave').textContent='Could not save';setTimeout(()=>{if(!rep.saved)$('rpsave').textContent='Save replay?'},2000)}}
+function openRepls(){G.state='repls';demoReset();renderRepls();show('repls')}
+function renderRepls(){
+ $('repll').innerHTML=RMETA.length?RMETA.slice().reverse().map(r=>{const m=mapById(r.map);return`<div class="ride" style="--a:${m.face[0]}"><span class="rm"><b>${m.name} · ${r.score.toLocaleString()} pts</b><small>${fmtDate(r.date)} · ${fmtT(r.dur||0)}</small></span><button class="go sm" data-w="${r.id}">Watch</button><button class="ghost sm" data-x="${r.id}" aria-label="Delete replay">Delete</button></div>`}).join(''):'<p class="hint">No saved replays yet. After a session, tap "Watch replay", then "Save replay?".</p>';
+ for(const b of $('repll').querySelectorAll('[data-w]'))b.onclick=async()=>{const meta=RMETA.find(r=>r.id===b.dataset.w);b.textContent='Loading...';
+  try{const d=await idbOp('readonly',st=>st.get(meta.id));if(!d)throw 0;rpStart({map:meta.map,date:meta.date,score:meta.score,fr:d.fr,ev:d.ev,saved:true},'repls')}catch(e){b.textContent='Missing'}};
+ for(const b of $('repll').querySelectorAll('[data-x]'))b.onclick=async()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sure?';return}const id=b.dataset.x;try{await idbOp('readwrite',st=>st.delete(id))}catch(e){}RMETA=RMETA.filter(r=>r.id!==id);localStorage.setItem('swellReplays',JSON.stringify(RMETA));renderRepls()}}
+
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(renderer&&W>0&&H>0){update(dt);recTick(dt);vsTick(dt);draw(dt);hud();if(G.state==='results'&&NET.match){const hh=matchResultHtml();if(hh!==G.vsHtml){G.vsHtml=hh;$('vsr').innerHTML=hh}}}requestAnimationFrame(loop)}
 size();netInit();validateLook();applyLook();setMap(MAPS[0]);newPaddle();demoReset();renderMaps();if(renderer)show('lobby');requestAnimationFrame(loop);
 }
 </script>
