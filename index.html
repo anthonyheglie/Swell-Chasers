@@ -243,7 +243,8 @@ const ro=new ResizeObserver(size);ro.observe(scr);
 // ---------- input ----------
 const keys={},hit=new Set();
 const GK=['KeyW','KeyA','KeyS','KeyD','Space','KeyJ','KeyK','KeyL','KeyI','KeyU','KeyQ','KeyE','KeyR','KeyP','Escape','Enter','Digit1','Digit2','Digit3','Digit4','Digit5'];
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.code==='Enter')return;if(GK.includes(e.code)&&!(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter')&&!scr.contains(e.target))){e.preventDefault();if(!keys[e.code])hit.add(e.code);keys[e.code]=true}});
+const typing=t=>t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+addEventListener('keydown',e=>{if(typing(e.target))return;if(e.target.tagName==='BUTTON'&&e.code==='Enter')return;if(GK.includes(e.code)&&!(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter')&&!scr.contains(e.target))){e.preventDefault();if(!keys[e.code])hit.add(e.code);keys[e.code]=true}});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 scr.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))scr.focus()});
