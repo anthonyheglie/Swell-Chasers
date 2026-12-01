@@ -1147,7 +1147,16 @@ function hud(){
 // ---------- online 1v1 ----------
 // PASTE YOUR FIREBASE CONFIG BELOW (replace null). Example:
 // const FIREBASE_CONFIG={apiKey:"...",authDomain:"your-app.firebaseapp.com",databaseURL:"https://your-app-default-rtdb.firebaseio.com",projectId:"your-app",appId:"..."};
-const FIREBASE_CONFIG=null;
+const FIREBASE_CONFIG={
+  apiKey: "AIzaSyA40Z8jHidFFJyTC0kKUO2RaSCRnjQXPSg",
+  authDomain: "swell-chasers.firebaseapp.com",
+  databaseURL: "https://swell-chasers-default-rtdb.firebaseio.com",
+  projectId: "swell-chasers",
+  storageBucket: "swell-chasers.firebasestorage.app",
+  messagingSenderId: "652998186832",
+  appId: "1:652998186832:web:4b14ceb0d69cb60a2b7e55",
+  measurementId: "G-QCB6RQXTSS"
+};
 const NET={mode:'off',auth:null,db:null,me:null,counts:{},total:0,search:null,match:null,lastPush:0,signing:false,tab:'in',err:'',busy:false};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NAME_RE=/^[A-Za-z0-9_]{3,16}$/;
